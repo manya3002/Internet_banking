@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Net Banking - Secure Login Portal</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="bank-header">
+        <div class="container">
+            <div class="text-center py-4">
+                <div class="bank-logo mb-3">
+                    <i class="fas fa-university"></i>
+                </div>
+                <h1 class="bank-title">Don't Trust Bank</h1>
+                <p class="bank-subtitle">Internet Banking Portal</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Login Section -->
+    <main class="login-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-12 col-lg-10 col-xl-8">
+                    <div class="row g-4">
+                        
+                        <!-- User Login Card -->
+                        <div class="col-12 col-md-6">
+                            <div class="card login-card user-card h-100">
+                                <div class="card-header text-center">
+                                    <div class="card-icon user-icon">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <h3 class="card-title">User Login</h3>
+                                    <p class="card-subtitle">Access your personal banking account</p>
+                                </div>
+                                
+                                <div class="card-body">
+                                    <form id="userLoginForm" novalidate>
+                                        <div class="mb-3">
+                                            <div class="form-floating">
+                                                <input type="email" 
+                                                       class="form-control" 
+                                                       id="userEmail" 
+                                                       placeholder="name@example.com" 
+                                                       required>
+                                                <label for="userEmail">
+                                                    <i class="fas fa-envelope me-2"></i>Email Address
+                                                </label>
+                                            </div>
+                                            <div class="invalid-feedback">
+                                                Please enter a valid email address.
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="mb-3">
+                                            <div class="form-floating">
+                                                <input type="password" 
+                                                       class="form-control" 
+                                                       id="userPassword" 
+                                                       placeholder="Password" 
+                                                       required 
+                                                       minlength="6">
+                                                <label for="userPassword">
+                                                    <i class="fas fa-lock me-2"></i>Password
+                                                </label>
+                                            </div>
+                                            <div class="invalid-feedback">
+                                                Password must be at least 6 characters long.
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="mb-4">
+                                            <div class="form-check">
+                                                <input class="form-check-input" 
+                                                       type="checkbox" 
+                                                       id="rememberUser">
+                                                <label class="form-check-label" for="rememberUser">
+                                                    Remember me
+                                                </label>
+                                            </div>
+                                        </div>
+                                        
+                                        <button type="submit" class="btn btn-user w-100 mb-3">
+                                            <i class="fas fa-sign-in-alt me-2"></i>Login as User
+                                        </button>
+                                        
+                                        <div class="text-center">
+                                            <a href="#" class="forgot-link">Forgot Password?</a>
+                                        </div>
+                                    </form>
+                                </div>
+                                
+                                <div class="card-footer">
+                                    <div class="security-note">
+                                        <i class="fas fa-shield-alt me-2"></i>
+                                        Your data is protected with 256-bit encryption
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Admin Login Card -->
+                        <div class="col-12 col-md-6">
+                            <div class="card login-card admin-card h-100">
+                                <div class="card-header text-center">
+                                    <div class="card-icon admin-icon">
+                                        <i class="fas fa-user-shield"></i>
+                                    </div>
+                                    <h3 class="card-title">Admin Login</h3>
+                                    <p class="card-subtitle">Administrative portal access</p>
+                                </div>
+                                
+                                <div class="card-body">
+                                    <form id="adminLoginForm" novalidate>
+                                        <div class="mb-3">
+                                            <div class="form-floating">
+                                                <input type="text" 
+                                                       class="form-control" 
+                                                       id="adminId" 
+                                                       placeholder="Admin ID" 
+                                                       required>
+                                                <label for="adminId">
+                                                    <i class="fas fa-id-badge me-2"></i>Admin ID
+                                                </label>
+                                            </div>
+                                            <div class="invalid-feedback">
+                                                Please enter your Admin ID.
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="mb-3">
+                                            <div class="form-floating">
+                                                <input type="password" 
+                                                       class="form-control" 
+                                                       id="adminPassword" 
+                                                       placeholder="Password" 
+                                                       required 
+                                                       minlength="8">
+                                                <label for="adminPassword">
+                                                    <i class="fas fa-key me-2"></i>Admin Password
+                                                </label>
+                                            </div>
+                                            <div class="invalid-feedback">
+                                                Admin password must be at least 8 characters long.
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="mb-4">
+                                            <div class="form-check">
+                                                <input class="form-check-input" 
+                                                       type="checkbox" 
+                                                       id="rememberAdmin">
+                                                <label class="form-check-label" for="rememberAdmin">
+                                                    Remember me
+                                                </label>
+                                            </div>
+                                        </div>
+                                        
+                                        <button type="submit" class="btn btn-admin w-100 mb-3">
+                                            <i class="fas fa-user-cog me-2"></i>Login as Admin
+                                        </button>
+                                        
+                                        <div class="text-center">
+                                            <a href="#" class="forgot-link">Reset Admin Password</a>
+                                        </div>
+                                    </form>
+                                </div>
+                                
+                                <div class="card-footer">
+                                    <div class="security-note">
+                                        <i class="fas fa-exclamation-triangle me-2"></i>
+                                        Restricted access - All activities are logged
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bank-footer mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p class="mb-2">&copy; 2024 SecureBank. All rights reserved.</p>
+                    <p class="small text-muted">
+                        <a href="#" class="text-muted me-3">Privacy Policy</a>
+                        <a href="#" class="text-muted me-3">Terms of Service</a>
+                        <a href="#" class="text-muted">Contact Support</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success/Error Alert (Hidden by default) -->
+    <div id="alertContainer" class="alert-container"></div>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,221 @@
+/* ===== Global Theme Colors ===== */
+:root {
+  --dark-blue: #0a1931;
+  --blue: #185adb;
+  --blue-light: #5390d9;
+  --blue-accent: #21e6c1;
+  --cream: #f8f3f0;
+  --white: #ffffff;
+  --gray: #a9a9a9;
+}
+
+/* ===== Body and Animated Background ===== */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  color: var(--gray);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, var(--dark-blue), #020c1b);
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Rotating gradient aura */
+body::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(
+    from 180deg at 50% 50%,
+    var(--blue),
+    var(--dark-blue),
+    var(--blue-light),
+    var(--dark-blue)
+  );
+  animation: rotate 20s linear infinite;
+  z-index: 0;
+  opacity: 0.18;
+}
+
+@keyframes rotate {
+  100% { transform: rotate(360deg); }
+}
+
+/* Floating glowing orb */
+body::after {
+  content: "";
+  position: absolute;
+  top: 25%;
+  left: 70%;
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, var(--blue-accent), transparent 70%);
+  animation: float 6s ease-in-out infinite alternate;
+  border-radius: 50%;
+  opacity: 0.15;
+  z-index: 0;
+}
+
+@keyframes float {
+  from { transform: translateY(0) scale(1); }
+  to { transform: translateY(-40px) scale(1.1); }
+}
+
+/* Keep content above background */
+header, main, footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== Header ===== */
+.bank-header {
+  background: transparent;
+  padding-top: 20px;
+  animation: fadeInDown 1.2s ease;
+}
+.bank-logo i {
+  font-size: 3rem;
+  color: var(--blue-accent);
+  animation: pulse 3s infinite;
+}
+.bank-title {
+  font-weight: bold;
+  color: var(--white);
+}
+.bank-subtitle {
+  color: var(--blue-light);
+}
+
+@keyframes fadeInDown {
+  0% { opacity: 0; transform: translateY(-30px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.1); opacity: 0.8; }
+}
+
+/* ===== Cards ===== */
+.login-card {
+  border-radius: 15px;
+  border: none;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  color: var(--white);
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.5);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: fadeInUp 1.2s ease;
+  padding: 2rem;
+}
+.login-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7);
+}
+
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(40px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Buttons ===== */
+.btn-user, .btn-admin {
+  background: linear-gradient(45deg, var(--blue), var(--blue-accent));
+  color: var(--white);
+  border: none;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+.btn-user:hover, .btn-admin:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 20px rgba(33, 230, 193, 0.6);
+}
+.btn-user::after, .btn-admin::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.4);
+  transform: skewX(-20deg);
+}
+.btn-user:hover::after, .btn-admin:hover::after {
+  animation: shine 0.7s forwards;
+}
+
+@keyframes shine {
+  100% { left: 200%; }
+}
+
+/* ===== Forms ===== */
+.form-control {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--white); /* typed text is white */
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+.form-control::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+  font-style: italic;
+}
+.form-control:focus {
+  border-color: var(--blue-accent);
+  box-shadow: 0 0 15px rgba(33, 230, 193, 0.4);
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--white); /* ensure text stays white on focus */
+  outline: none;
+  transform: scale(1.02);
+}
+
+/* ===== Card Footer ===== */
+.card-footer {
+  background: transparent;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.9rem;
+  color: var(--gray);
+  animation: fadeIn 2s ease;
+  padding-top: 1rem;
+}
+.security-note i {
+  color: var(--blue-accent);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ===== Footer ===== */
+.bank-footer {
+  background: transparent;
+  padding: 15px 0;
+  color: var(--cream);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  margin-top: auto;
+  text-align: center;
+  animation: fadeInUp 1.8s ease;
+}
+.bank-footer a {
+  color: var(--blue-accent);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+.bank-footer a:hover {
+  color: var(--blue-light);
+  text-decoration: underline;
+}
